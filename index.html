@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For You</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500&family=Inter:wght@400;500&display=swap">
+<style>
+:root{--bg:#2A1520;--card:#3A1F2D;--line:#6B3B4A;--ink:#FBEFE6;--mute:#E9C9BC;--accent:#F2B8A2}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(900px 500px at 50% -100px,#4A2236,transparent),var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.6}
+h1,h2{font-family:'Playfair Display',serif;font-weight:500;margin:0}
+section{max-width:860px;margin:0 auto;padding:72px 24px;text-align:center}
+.eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+button{font:inherit;color:inherit;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hero{min-height:92vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px}
+.hero h1{font-style:italic;font-size:clamp(40px,9vw,76px);line-height:1.05;max-width:760px}
+.count{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.count div{width:84px;padding:14px 0;border:1px solid var(--line);border-radius:14px}
+.count b{display:block;font-family:'Playfair Display',serif;font-size:34px;font-weight:500}
+.count span{font-size:13px;color:var(--mute)}
+.scroll{color:var(--mute);font-size:14px}
+</style>
+<section class="hero">
+<span class="eyebrow">For <span data-name>[HER NAME]</span></span>
+<h1>Every day with you is my favorite one.</h1>
+<p class="scroll" id="cdLabel">Counting down to <span id="cdDate"></span></p>
+<div class="count" id="count" role="timer" aria-live="off">
+<div><b id="d">0</b><span>days</span></div><div><b id="h">0</b><span>hours</span></div><div><b id="m">0</b><span>minutes</span></div><div><b id="s">0</b><span>seconds</span></div>
+</div>
+<span class="scroll" aria-hidden="true">scroll down ↓</span>
+</section>
+
+<style>
+.tl{list-style:none;margin:36px 0 0;padding:0;text-align:left;border-left:2px solid var(--line);display:flex;flex-direction:column;gap:20px}
+.tl li{background:var(--card);border-radius:16px;padding:18px 20px;margin-left:22px;position:relative}
+.tl li::before{content:"";position:absolute;left:-30px;top:24px;width:14px;height:14px;border-radius:50%;background:var(--accent)}
+.tl small{color:var(--accent);font-size:13px}
+.tl p{margin:4px 0 0}
+</style>
+<section>
+<h2 style="font-size:clamp(30px,6vw,44px)">Our story so far</h2>
+<p style="color:var(--mute)">A few moments I will never forget. <em>(Sample text: replace with your real dates and memories.)</em></p>
+<ol class="tl">
+<li><small>[Date]</small><p>[The day we met]</p></li>
+<li><small>[Date]</small><p>[Our first date]</p></li>
+<li><small>[Date]</small><p>[A favorite trip or inside joke]</p></li>
+<li><small>[Date]</small><p>[Something we are looking forward to]</p></li>
+</ol>
+</section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:32px}
+.flip{min-height:130px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;font-size:17px;transition:background .2s}
+.flip:hover{background:#4A2538}
+.flip.on{background:var(--accent);color:#2A1520;border-color:var(--accent);font-family:'Playfair Display',serif;font-style:italic;font-size:20px}
+.flip:focus-visible,.open:focus-visible{outline:3px solid #fff;outline-offset:3px}
+</style>
+<section>
+<h2 style="font-size:clamp(30px,6vw,44px)">Reasons I love you</h2>
+<p style="color:var(--mute)">Tap each one. <em>(Sample text: edit the reasons.)</em></p>
+<div class="grid" id="reasons"></div>
+</section>
+
+<style>
+.open{margin-top:28px;background:var(--accent);color:#2A1520;border:0;border-radius:999px;padding:16px 32px;font-weight:500;font-size:17px}
+.letter{max-width:600px;margin:32px auto 0;background:var(--card);border-radius:20px;padding:32px;text-align:left;font-family:'Playfair Display',serif;font-size:20px;line-height:1.7}
+.letter[hidden]{display:none}
+.open:disabled{background:var(--card);color:var(--mute);border:1px solid var(--line);cursor:not-allowed}
+#lockNote{color:var(--mute);font-size:15px;margin:14px 0 0}
+</style>
+<section style="padding-bottom:120px">
+<h2 style="font-size:clamp(30px,6vw,44px)">One more thing</h2>
+<button class="open" id="openBtn" aria-expanded="false" aria-controls="letter">Open your letter</button>
+<p id="lockNote"></p>
+<div class="letter" id="letter" hidden>
+<p style="margin-top:0">Dear <span data-name>[HER NAME]</span>,</p>
+<p>[Write your message here: what she means to you, what you are grateful for, and what you hope for next year.]</p>
+<p style="margin-bottom:0">Always yours,<br>[YOUR NAME]</p>
+</div>
+</section>
+
+<script>
+const CONFIG={
+  name:"[HER NAME]",
+  date:new Date(new Date().getFullYear(),11,25,0,0,0),   // Dec 25 this year; edit for your date
+  dateLabel:"Christmas morning",
+  reasons:["[Reason one]","[Reason two]","[Reason three]","[Reason four]","[Reason five]","[Reason six]"]
+};
+document.querySelectorAll('[data-name]').forEach(e=>e.textContent=CONFIG.name);
+document.getElementById('cdDate').textContent=CONFIG.dateLabel;
+const el=id=>document.getElementById(id);
+function setLock(){
+  const locked=CONFIG.date-new Date()>0,b=el('openBtn');
+  b.disabled=locked;
+  el('lockNote').textContent=locked?'🔒 Locked until '+CONFIG.dateLabel+'. Come back then.':'';
+  if(locked){el('letter').hidden=true;b.textContent='Letter locked'}
+  else if(b.textContent==='Letter locked')b.textContent='Open your letter';
+}
+function tick(){
+  setLock();
+  let t=CONFIG.date-new Date();
+  if(t<=0){el('count').hidden=true;el('cdLabel').textContent="Today's the day. Merry Christmas!";return}
+  const S=Math.floor(t/1000);
+  el('d').textContent=Math.floor(S/86400);el('h').textContent=Math.floor(S%86400/3600);
+  el('m').textContent=Math.floor(S%3600/60);el('s').textContent=S%60;
+}
+tick();setInterval(tick,1000);
+const box=el('reasons');
+CONFIG.reasons.forEach((r,i)=>{
+  const b=document.createElement('button');b.className='flip';b.setAttribute('aria-pressed','false');
+  b.textContent='Reason #'+(i+1);
+  b.onclick=()=>{const on=b.classList.toggle('on');b.setAttribute('aria-pressed',on);b.textContent=on?r:'Reason #'+(i+1)};
+  box.appendChild(b);
+});
+el('openBtn').onclick=e=>{if(CONFIG.date-new Date()>0)return;const l=el('letter');l.hidden=!l.hidden;e.target.setAttribute('aria-expanded',!l.hidden);e.target.textContent=l.hidden?'Open your letter':'Close your letter'};
+</script>
+</body>
+</html>
