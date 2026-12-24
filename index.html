@@ -89,8 +89,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 <script>
 const CONFIG={
   name:"Nahyre",
-  date:new Date(new Date().getFullYear(),11,25,0,0,0),   // Dec 25 this year; edit for your date
-  dateLabel:"Christmas morning",
+  date:new Date('2026-12-25T00:00:00-07:00'),   // midnight Dec 25, Arizona time
+  dateLabel:"12:00 AM on Christmas (Arizona time)",
   reasons:["You are so nice","You make me smile","You make me so comfortable","You make my day better every day","I can be myself around you","You always make me feel loved"]
 };
 document.querySelectorAll('[data-name]').forEach(e=>e.textContent=CONFIG.name);
